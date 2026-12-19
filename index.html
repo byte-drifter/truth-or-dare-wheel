@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truth or Dare Wheel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <span class="title">
+    <svg class="logo-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <circle cx="12" cy="12" r="11" class="logo-ring" stroke-width="1"/>
+      <path d="M12 12 L12 2 A10 10 0 0 1 22 12 Z" fill="#1890ff"/>
+      <path d="M12 12 L22 12 A10 10 0 0 1 12 22 Z" fill="#52c41a"/>
+      <path d="M12 12 L12 22 A10 10 0 0 1 2 12 Z" fill="#faad14"/>
+      <path d="M12 12 L2 12 A10 10 0 0 1 12 2 Z" fill="#ff4d4f"/>
+      <circle cx="12" cy="12" r="4" class="logo-core"/>
+    </svg>
+    Truth or Dare
+  </span>
+  <div class="header-actions">
+    <span class="status" id="status">connecting…</span>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/>
+        <line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/>
+        <line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <p class="notice" id="notice"></p>
+
+  <!-- WHEEL VIEW (idle / spinning) -->
+  <div id="wheelView">
+    <div id="wheelWrap">
+      <div id="rotor">
+        <canvas id="wheelCanvas" width="272" height="272"></canvas>
+      </div>
+      <div id="pointer"></div>
+      <div id="hub"><span>SPIN</span></div>
+    </div>
+    <div id="legend"></div>
+  </div>
+
+  <!-- PICKED VIEW: target chooses truth or dare -->
+  <section class="card hidden" id="pickedView">
+    <div class="card-label">Selected</div>
+    <div class="who">
+      <span class="av" id="pickedAvSlot"></span>
+      <span class="nm" id="pickedNmSlot"></span>
+    </div>
+    <p id="pickedCaption">Choose truth or dare…</p>
+    <div class="row">
+      <button class="truth" id="truthBtn" disabled>Truth</button>
+      <button class="dare" id="dareBtn" disabled>Dare</button>
+    </div>
+  </section>
+
+  <!-- PROMPT VIEW -->
+  <section class="card hidden" id="promptView">
+    <div class="who">
+      <span class="av" id="promptAvSlot"></span>
+      <span class="nm" id="promptNmSlot"></span>
+    </div>
+    <span id="promptBadge"></span>
+    <p id="promptText"></p>
+    <div class="row">
+      <button class="primary" id="nextBtn" disabled>Next Round</button>
+    </div>
+  </section>
+
+  <ul id="log"></ul>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
