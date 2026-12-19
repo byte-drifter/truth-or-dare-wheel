@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truth or Dare Wheel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <span class="title">&gt;_ wheel.sh</span>
+  <span class="status" id="status">connecting…</span>
+</header>
+
+<main>
+  <p class="notice" id="notice"></p>
+
+  <!-- WHEEL VIEW (idle / spinning) -->
+  <div id="wheelView">
+    <div id="wheelWrap">
+      <div id="rotor">
+        <canvas id="wheelCanvas" width="272" height="272"></canvas>
+      </div>
+      <div id="pointer"></div>
+      <div id="hub"><span>SPIN</span></div>
+    </div>
+    <div id="legend"></div>
+  </div>
+
+  <!-- PICKED VIEW: target chooses truth or dare -->
+  <section class="card hidden" id="pickedView">
+    <div class="prompt" style="color:var(--muted);font-size:12px;margin-bottom:6px">$ selected</div>
+    <div class="who">
+      <span class="av" id="pickedAvSlot"></span>
+      <span class="nm" id="pickedNmSlot"></span>
+    </div>
+    <p id="pickedCaption">choose truth or dare...</p>
+    <div class="row">
+      <button class="truth" id="truthBtn" disabled>[ truth ]</button>
+      <button class="dare" id="dareBtn" disabled>[ dare ]</button>
+    </div>
+  </section>
+
+  <!-- PROMPT VIEW -->
+  <section class="card hidden" id="promptView">
+    <div class="who" style="margin-bottom:4px">
+      <span class="av" id="promptAvSlot"></span>
+      <span class="nm" id="promptNmSlot"></span>
+    </div>
+    <span id="promptBadge"></span>
+    <p id="promptText"></p>
+    <div class="row">
+      <button class="primary" id="nextBtn" disabled>[ next round ]</button>
+    </div>
+  </section>
+
+  <ul id="log"></ul>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
